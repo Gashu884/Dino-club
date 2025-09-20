@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>恐竜クラブ</title>
+<style>
+  :root{--bg:#0f172a;--panel:#111827;--muted:#94a3b8;--text:#e5e7eb;--accent:#22d3ee;--accent-2:#06b6d4;--chip:#1f2937;--border:#1f2937}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(15,23,42,.9),rgba(15,23,42,.6));border-bottom:1px solid var(--border)}
+  .container{max-width:1100px;margin:0 auto;padding:16px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em;font-size:clamp(20px,3vw,28px)}
+  .brand .dot{width:10px;height:10px;border-radius:9999px;background:var(--accent)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tab{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:var(--chip);border:1px solid var(--border);border-radius:9999px;font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease}
+  .tab:hover{border-color:var(--accent);box-shadow:0 0 0 2px rgba(34,211,238,.15) inset,0 8px 18px rgba(2,6,23,.6);transform:translateY(-1px)}
+  .tab.active{background:linear-gradient(180deg,#0b1220,#0e1726);border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(6,182,212,.2) inset}
+  main{padding:20px 0 48px}
+  .stage{display:grid;gap:18px;grid-template-columns:1.1fr .9fr}
+  @media (max-width:900px){.stage{grid-template-columns:1fr}}
+  .preview,.details{background:linear-gradient(180deg,#0b1220,#0e1726);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .panel-head h2{margin:0;font-size:16px;letter-spacing:.04em;color:var(--muted)}
+  .preview-wrap{position:relative;aspect-ratio:16/10;background:#0a0f1c}
+  .preview-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .preview-caption{position:absolute;left:10px;bottom:10px;background:rgba(2,6,23,.6);border:1px solid var(--border);padding:6px 10px;border-radius:10px;font-size:13px;backdrop-filter:blur(6px)}
+  .details-body{padding:16px}
+  .name{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .name h3{margin:0;font-size:clamp(20px,3.2vw,28px)}
+  .name .sci{color:var(--muted);font-style:italic}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+  @media (max-width:620px){.facts{grid-template-columns:1fr}}
+  .fact{padding:10px 12px;border:1px dashed var(--border);border-radius:12px;background:#0b1322}
+  .fact b{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .features{margin-top:14px;line-height:1.8}
+  .images{margin-top:16px;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  @media (max-width:620px){.images{grid-template-columns:1fr}}
+  .images figure{margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0a0f1c}
+  .images img{width:100%;height:220px;object-fit:cover;display:block}
+  .images figcaption{padding:8px 10px;font-size:13px;color:var(--muted);border-top:1px solid var(--border)}
+  .hint{margin-top:10px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="brand"><span class="dot"></span>恐竜クラブ</div>
+    <nav class="tabs" id="tabs">
+      <!-- 実画像URLを埋め込み済み -->
+      <button class="tab" data-name="ティラノサウルス" data-sci="Tyrannosaurus rex"
+        data-length="約12–13 m" data-era="後期白亜紀（約6,800–6,600万年前）"
+        data-features="巨大な頭部と強力な顎。二本指の前肢。北米を代表する大型肉食恐竜。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Tyrannosaurus%20Rex%20skeleton%20is%20on%20display%20in%20the%20Dinosaurs%20hall%20at%20the%20Smithsonian%27s%20National%20Museum%20of%20Natural%20History%20in%20Washington%2C%20D.C..jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Tyrannosaurus_rex_AMNH_5027_skull.png">ティラノサウルス</button>
+
+      <button class="tab" data-name="タルボサウルス" data-sci="Tarbosaurus bataar"
+        data-length="約10–12 m" data-era="後期白亜紀（約7,000–6,600万年前）"
+        data-features="アジア（モンゴル）産のティラノサウルス類。頭部は大きく、顎の力が強い。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Tarbosaurus_baatar_skeleton.jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Tarbosaurus_skeletal.png">タルボサウルス</button>
+
+      <button class="tab" data-name="マメンチサウルス" data-sci="Mamenchisaurus"
+        data-length="約15–26 m（頸が非常に長い）" data-era="後期ジュラ紀（約1億6,000万年前）"
+        data-features="超長頸の草食サウロポッド。長い首で高い場所の植生を食べたと考えられる。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Mamenchisaurus_Skeleton_%2810096922675%29.jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Mamenchisaurus%20hochuanensis%20Skeletal.png">マメンチサウルス</button>
+
+      <button class="tab" data-name="スピノサウルス" data-sci="Spinosaurus aegyptiacus"
+        data-length="約14–16 m（諸説）" data-era="白亜紀後期前半（約9,900–9,300万年前）"
+        data-features="背に帆状の突起。半水生で魚食傾向。長い吻と円錐形の歯。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Spinosaurus%20Skeleton%20Cast%20at%20the%20National%20Geographic%20Museum.jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Spinosaurus_aegyptiacus_skeletal.png">スピノサウルス</button>
+
+      <button class="tab" data-name="アンキロサウルス" data-sci="Ankylosaurus magniventris"
+        data-length="約6–8 m" data-era="後期白亜紀（約6,800–6,600万年前）"
+        data-features="全身装甲と尾のハンマー（尾槌）。防御に特化した草食恐竜。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Ankylosaurus_Skeleton_%2831478253461%29.jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Ankylosaurus_armor.png">アンキロサウルス</button>
+
+      <button class="tab" data-name="イグアノドン" data-sci="Iguanodon bernissartensis"
+        data-length="約10 m" data-era="前期白亜紀（約1億3,000万年前）"
+        data-features="特徴的な親指スパイク。二足／四足歩行を使い分けた草食恐竜。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Bernissart%20Iguanodon%20mounted%20skeleton.jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Iguanodon_Skeletal.svg">イグアノドン</button>
+
+      <button class="tab" data-name="パキケファロサウルス" data-sci="Pachycephalosaurus wyomingensis"
+        data-length="約4.5 m" data-era="後期白亜紀（約7,000–6,600万年前）"
+        data-features="厚さ20cm超のドーム状頭骨。頭突き行動（諸説）で知られる草食／雑食傾向。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Pachycephalosaurus_skull.JPG"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Pachycephalosaurus_skulls.jpg">パキケファロサウルス</button>
+
+      <button class="tab" data-name="テリジノサウルス" data-sci="Therizinosaurus cheloniformis"
+        data-length="約8–10 m" data-era="後期白亜紀（約7,000–6,800万年前）"
+        data-features="最長1m級の巨大な鉤爪。羽毛をもつ獣脚類で草食傾向。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Therizinosaurus_claw.jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Therizinosaurus_claws_lateral.jpg">テリジノサウルス</button>
+
+      <button class="tab" data-name="トリケラトプス" data-sci="Triceratops (horridus / prorsus)"
+        data-length="約8–9 m" data-era="後期白亜紀（約6,800–6,600万年前）"
+        data-features="3本の角と大きなフリル。群れ行動や対捕食者防御で有名な角竜。"
+        data-image="https://commons.wikimedia.org/wiki/Special:FilePath/Triceratops%20Skeleton%20-%20National%20Museum%20of%20Natural%20History%20%2814611729991%29.jpg"
+        data-fossil="https://commons.wikimedia.org/wiki/Special:FilePath/Triceratops_skull_%28452219078%29.jpg">トリケラトプス</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stage">
+    <section class="preview">
+      <div class="panel-head">
+        <h2>プレビュー（タブにカーソルで表示）</h2>
+        <span class="hint">画像は Wikimedia Commons 出典</span>
+      </div>
+      <div class="preview-wrap">
+        <img id="previewImg" alt="プレビュー画像" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tyrannosaurus%20Rex%20skeleton%20is%20on%20display%20in%20the%20Dinosaurs%20hall%20at%20the%20Smithsonian%27s%20National%20Museum%20of%20Natural%20History%20in%20Washington%2C%20D.C..jpg" />
+        <div class="preview-caption" id="previewCaption">恐竜クラブ</div>
+      </div>
+    </section>
+
+    <section class="details" id="details">
+      <div class="panel-head"><h2>詳細（クリックで更新）</h2></div>
+      <div class="details-body">
+        <div class="name">
+          <h3 id="dinoName">恐竜を選択してください</h3>
+          <span class="sci" id="dinoSci"></span>
+        </div>
+
+        <div class="facts">
+          <div class="fact"><b>種（学名）</b><span id="factSpecies">—</span></div>
+          <div class="fact"><b>全長</b><span id="factLength">—</span></div>
+          <div class="fact"><b>時代</b><span id="factEra">—</span></div>
+          <div class="fact"><b>特徴</b><span id="factFeatures">—</span></div>
+        </div>
+
+        <div class="images" id="images">
+          <figure>
+            <img id="imgMain" alt="恐竜画像（メイン）" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tyrannosaurus%20Rex%20skeleton%20is%20on%20display%20in%20the%20Dinosaurs%20hall%20at%20the%20Smithsonian%27s%20National%20Museum%20of%20Natural%20History%20in%20Washington%2C%20D.C..jpg" />
+            <figcaption>メイン画像</figcaption>
+          </figure>
+          <figure id="figFossil" style="display:none;">
+            <img id="imgFossil" alt="化石図" src="" />
+            <figcaption>化石図</figcaption>
+          </figure>
+        </div>
+
+        <p class="hint">※ 化石図がある種のみ表示されます。</p>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script>
+  const tabs = document.getElementById('tabs');
+  const previewImg = document.getElementById('previewImg');
+  const previewCaption = document.getElementById('previewCaption');
+
+  const dinoName = document.getElementById('dinoName');
+  const dinoSci  = document.getElementById('dinoSci');
+  const factSpecies  = document.getElementById('factSpecies');
+  const factLength   = document.getElementById('factLength');
+  const factEra      = document.getElementById('factEra');
+  const factFeatures = document.getElementById('factFeatures');
+
+  const imgMain  = document.getElementById('imgMain');
+  const imgFossil = document.getElementById('imgFossil');
+  const figFossil = document.getElementById('figFossil');
+
+  function applyActive(tabEl){
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+  }
+  function updatePreviewFrom(tabEl){
+    const img = tabEl.dataset.image;
+    const name = tabEl.dataset.name;
+    if(img){ previewImg.src = img; }
+    previewCaption.textContent = name || 'プレビュー';
+  }
+  function updateDetailsFrom(tabEl){
+    const { name, sci, length, era, features, image, fossil } = tabEl.dataset;
+    dinoName.textContent = name || '—';
+    dinoSci.textContent  = sci ? `(${sci})` : '';
+    factSpecies.textContent  = sci || '—';
+    factLength.textContent   = length || '—';
+    factEra.textContent      = era || '—';
+    factFeatures.textContent = features || '—';
+    imgMain.src = image || previewImg.src;
+    if (fossil && fossil.trim() !== '') { imgFossil.src = fossil; figFossil.style.display = ''; }
+    else { imgFossil.src=''; figFossil.style.display='none'; }
+  }
+  function init(){
+    const first = tabs.querySelector('.tab');
+    if(first){ applyActive(first); updatePreviewFrom(first); updateDetailsFrom(first); }
+  }
+  tabs.addEventListener('mouseover', e=>{
+    const t = e.target.closest('.tab'); if(!t) return; updatePreviewFrom(t);
+  });
+  tabs.addEventListener('click', e=>{
+    const t = e.target.closest('.tab'); if(!t) return; applyActive(t); updateDetailsFrom(t);
+  });
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
